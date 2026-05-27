@@ -2,6 +2,14 @@
 
 A full-stack Blood Bank Management System for connecting donors, hospitals, blood labs, and administrators in one workflow. The app helps manage donor registrations, facility approvals, blood inventory, donation camps, and hospital blood requests through role-based dashboards.
 
+## Live Demo
+
+Frontend deployment:
+
+```text
+https://frontend-g1nx488d0-yashsachdevas-projects.vercel.app
+```
+
 ## Features
 
 - Donor registration, login, profile management, camp discovery, and donation history
@@ -218,6 +226,12 @@ Required environment variables:
 ```env
 VITE_API_URL=https://your-backend-domain
 VITE_WEBSITE_NAME=Blood Bank Management System
+```
+
+Current Vercel frontend URL:
+
+```text
+https://frontend-g1nx488d0-yashsachdevas-projects.vercel.app
 ```
 
 ### Production Checklist
