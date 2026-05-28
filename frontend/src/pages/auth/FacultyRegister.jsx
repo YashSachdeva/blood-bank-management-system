@@ -30,6 +30,17 @@ const WORKING_DAYS = [
   { value: "Sun", label: "Sunday" },
 ];
 
+const readApiResponse = async (response) => {
+  const text = await response.text();
+  if (!text) return {};
+
+  try {
+    return JSON.parse(text);
+  } catch {
+    return { message: text || `Server error: ${response.status}` };
+  }
+};
+
 // Validation functions
 const validators = {
   name: (value) => (!value.trim() ? "Facility name is required" : ""),
@@ -317,16 +328,17 @@ export default function FacilityRegisterForm() {
         body: JSON.stringify(submissionPayload),
       });
 
+      const result = await readApiResponse(response);
+
       // Check if the response status is 2xx (Success)
       if (response.ok) {
-        const result = await response.json();
         console.log("Facility Data Registered Successfully:", result);
         toast("✅ Facility Registered Successfully!");
         // You might want to clear the form or redirect here
         navigate("/");
       } else {
         // Handle server-side errors (400, 500 status codes)
-        const errorData = await response.json();
+        const errorData = result;
         console.error("Registration failed:", response.status, errorData);
         alert(
           `❌ Registration failed. Status: ${response.status}. Message: ${errorData.message || "Check server logs."}`,

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 import {
   Droplet,
   Calendar,
@@ -13,20 +14,17 @@ import {
   Shield,
   Award,
   Heart,
-  TrendingUp,
   RefreshCw,
   AlertCircle,
   Download,
   Share2,
-  Filter,
-  Search,
-  Bell,
 } from "lucide-react";
 import { toast } from "react-hot-toast";
 
 const API_URL = `${import.meta.env.VITE_API_URL || ""}/api/donor`;
 
 const DonorDashboard = () => {
+  const navigate = useNavigate();
   const [dashboard, setDashboard] = useState(null);
   const [donor, setDonor] = useState(null);
   const [history, setHistory] = useState([]);
@@ -327,9 +325,7 @@ const DonorDashboard = () => {
               icon={<Droplet className="w-8 h-8" />}
               message="No donation history yet"
               actionText="Make your first donation"
-              onAction={() =>
-                toast.success("Find nearby blood camps to get started!")
-              }
+              onAction={() => navigate("/donor/camps")}
             />
           )}
         </Section>
@@ -367,28 +363,32 @@ const DonorDashboard = () => {
             icon={<Download className="w-5 h-5" />}
             title="Download Certificate"
             description="Get your donation certificate"
-            onClick={() => toast.success("Certificate download started!")}
+            onClick={() => navigate("/donor/history")}
             color="blue"
           />
           <ActionCard
             icon={<Share2 className="w-5 h-5" />}
             title="Share Achievement"
             description="Share your impact with others"
-            onClick={() => toast.success("Share your life-saving journey!")}
+            onClick={() =>
+              toast.success(
+                `You have impacted ${dashboard?.stats?.livesImpacted || 0} lives so far!`,
+              )
+            }
             color="green"
           />
           <ActionCard
             icon={<Calendar className="w-5 h-5" />}
             title="Schedule Donation"
             description="Book your next donation"
-            onClick={() => toast.success("Find nearby blood donation camps!")}
+            onClick={() => navigate("/donor/camps")}
             color="red"
           />
           <ActionCard
             icon={<Users className="w-5 h-5" />}
             title="Invite Friends"
             description="Grow the donor community"
-            onClick={() => toast.success("Invite friends to become donors!")}
+            onClick={() => navigate("/auth")}
             color="purple"
           />
         </div>

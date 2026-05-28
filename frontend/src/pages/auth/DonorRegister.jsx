@@ -7,6 +7,17 @@ import { useNavigate } from "react-router-dom";
 const GENDERS = ["Male", "Female", "Other"];
 const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 
+const readApiResponse = async (response) => {
+  const text = await response.text();
+  if (!text) return {};
+
+  try {
+    return JSON.parse(text);
+  } catch {
+    return { message: text || `Server error: ${response.status}` };
+  }
+};
+
 const STATES = {
   Maharashtra: ["Mumbai", "Pune", "Nagpur"],
   Karnataka: ["Bengaluru", "Mysuru", "Mangalore"],
@@ -303,13 +314,14 @@ export default function DonorRegisterForm() {
         body: JSON.stringify(submissionPayload),
       });
 
+      const result = await readApiResponse(response);
+
       if (response.ok) {
-        const result = await response.json();
         console.log("Donor Registered Successfully:", result);
         toast.success("🎉 Donor Registered Successfully!");
         navigate("/login");
       } else {
-        const errorData = await response.json();
+        const errorData = result;
         console.error("Registration failed:", response.status, errorData);
         toast.error(
           `Registration failed: ${errorData.message || "Please try again."}`,

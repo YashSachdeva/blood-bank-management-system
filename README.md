@@ -4,10 +4,41 @@ A full-stack Blood Bank Management System for connecting donors, hospitals, bloo
 
 ## Live Demo
 
-Frontend deployment:
+Frontend app:
 
 ```text
-https://frontend-g1nx488d0-yashsachdevas-projects.vercel.app
+https://frontend-lake-one-eje86qfjix.vercel.app
+```
+
+Registration and login page:
+
+```text
+https://frontend-lake-one-eje86qfjix.vercel.app/auth
+```
+
+Backend API:
+
+```text
+https://backend-rose-beta-52.vercel.app
+```
+
+Backend health check:
+
+```text
+https://backend-rose-beta-52.vercel.app/api/health
+```
+
+Backend API documentation:
+
+```text
+https://backend-rose-beta-52.vercel.app/api/doc
+```
+
+Vercel projects:
+
+```text
+Frontend: https://vercel.com/yashsachdevas-projects/frontend
+Backend:  https://vercel.com/yashsachdevas-projects/backend
 ```
 
 ## Features
@@ -231,7 +262,36 @@ VITE_WEBSITE_NAME=Blood Bank Management System
 Current Vercel frontend URL:
 
 ```text
-https://frontend-g1nx488d0-yashsachdevas-projects.vercel.app
+https://frontend-lake-one-eje86qfjix.vercel.app
+```
+
+Current Vercel backend URL:
+
+```text
+https://backend-rose-beta-52.vercel.app
+```
+
+Current production API health check:
+
+```text
+https://backend-rose-beta-52.vercel.app/api/health
+```
+
+### Backend on Vercel
+
+The backend includes a Vercel serverless entrypoint at `backend/api/index.js` and a `backend/vercel.json` rewrite file. Deploy the backend from the `backend` directory as a separate Vercel project and set:
+
+```env
+MONGO_URI=your_production_mongodb_connection_string
+JWT_SECRET=your_strong_production_secret
+FRONTEND_URL=https://frontend-lake-one-eje86qfjix.vercel.app
+CORS_ORIGINS=https://frontend-lake-one-eje86qfjix.vercel.app
+```
+
+After the backend is deployed, set this frontend environment variable in Vercel and redeploy the frontend:
+
+```env
+VITE_API_URL=https://backend-rose-beta-52.vercel.app
 ```
 
 ### Production Checklist
@@ -260,6 +320,12 @@ Swagger documentation is served by the backend at:
 
 ```text
 http://localhost:5000/api/doc
+```
+
+Production API documentation is available at:
+
+```text
+https://backend-rose-beta-52.vercel.app/api/doc
 ```
 
 Main API groups:
@@ -334,10 +400,22 @@ Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before
 
 ## Repository
 
-GitHub repository link:
+Git remote is not configured in this local workspace yet. After pushing the project to GitHub, add the repository URL here:
 
 ```text
-Add the GitHub URL here after the first push.
+GitHub: add repository URL after first push
+```
+
+Production links:
+
+```text
+Frontend:      https://frontend-lake-one-eje86qfjix.vercel.app
+Auth page:     https://frontend-lake-one-eje86qfjix.vercel.app/auth
+Backend API:   https://backend-rose-beta-52.vercel.app
+Health check:  https://backend-rose-beta-52.vercel.app/api/health
+API docs:      https://backend-rose-beta-52.vercel.app/api/doc
+Vercel front:  https://vercel.com/yashsachdevas-projects/frontend
+Vercel back:   https://vercel.com/yashsachdevas-projects/backend
 ```
 
 ## License

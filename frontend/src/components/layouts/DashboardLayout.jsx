@@ -146,7 +146,7 @@ const DashboardLayout = ({ userRole = "donor" }) => {
           icon: Droplet,
           badge: null,
         },
-        { path: "/lab/Donor", label: "Donors", icon: User, badge: null },
+        { path: "/lab/donor", label: "Donors", icon: User, badge: null },
         { path: "/lab/camps", label: "Camps", icon: Calendar, badge: null },
         {
           path: "/lab/requests",

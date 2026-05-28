@@ -2,6 +2,7 @@ import Donor from "../models/donorModel.js";
 // Assuming you have a Facility model for population, and BloodCamp model for camps
 import Facility from "../models/facilityModel.js"; // Placeholder import
 import BloodCamp from "../models/bloodCampModel.js"; // Placeholder import
+import Blood from "../models/bloodModel.js";
 import mongoose from "mongoose"; // Needed for ObjectId in aggregation
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
@@ -59,7 +60,7 @@ export const getDonorProfile = async (req, res) => {
         id: don._id,
         donationDate: don.donationDate,
         // The facility field is now populated. Access properties safely.
-        facility: don.facility?.facilityName || "N/A", 
+        facility: don.facility?.name || don.facility?.facilityName || "N/A",
         city: don.facility?.address?.city,
         state: don.facility?.address?.state,
         bloodGroup: don.bloodGroup,
@@ -142,7 +143,7 @@ export const updateDonorProfile = async (req, res) => {
 /* 🏥 Get Public Blood Camps for Donors */
 export const getDonorCamps = async (req, res) => {
   try {
-    const { status, page = 1, limit = 10 } = req.query;
+    const { status, q, page = 1, limit = 10 } = req.query;
 
     const filter = {};
     
@@ -151,12 +152,24 @@ export const getDonorCamps = async (req, res) => {
       filter.status = status;
     }
 
+    if (q?.trim()) {
+      const searchRegex = new RegExp(q.trim(), "i");
+      filter.$or = [
+        { title: searchRegex },
+        { description: searchRegex },
+        { "location.venue": searchRegex },
+        { "location.city": searchRegex },
+        { "location.state": searchRegex },
+      ];
+    }
+
     const skip = (parseInt(page) - 1) * parseInt(limit);
 
     // Use Promise.all to fetch camps and total count concurrently (efficient)
     const [camps, total] = await Promise.all([
       // Sort by date ascending (upcoming first)
       BloodCamp.find(filter)
+        .populate("hospital", "name email phone address")
         .sort({ date: 1 }) 
         .skip(skip)
         .limit(parseInt(limit)),
@@ -340,7 +353,7 @@ export const getDonorHistory = async (req, res) => {
       remarks: item.donation.remarks,
       verified: item.donation.verified,
       // Include facility details
-      facility: item.facility?.facilityName || "N/A",
+      facility: item.facility?.name || item.facility?.facilityName || "N/A",
       city: item.facility?.address?.city,
       state: item.facility?.address?.state,
     }));

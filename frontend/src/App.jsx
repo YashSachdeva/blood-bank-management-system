@@ -1,5 +1,6 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import Login from "./pages/auth/Login";
+import AuthChoice from "./pages/auth/AuthChoice";
 import LandingPage from "./pages/Landing";
 import FacilityForm from "./pages/auth/FacultyRegister";
 import DonorRegister from "./pages/auth/DonorRegister";
@@ -36,6 +37,7 @@ function App() {
         <Route path="/register/donor" element={<DonorRegister />} />
         <Route path="/register/facility" element={<FacilityForm />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/auth" element={<AuthChoice />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
 

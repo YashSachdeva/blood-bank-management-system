@@ -2,6 +2,51 @@
 
 Thank you for helping improve this project. This guide explains how to set up the app, make changes safely, and submit clean pull requests.
 
+## Project Links
+
+Production frontend:
+
+```text
+https://frontend-lake-one-eje86qfjix.vercel.app
+```
+
+Production auth page:
+
+```text
+https://frontend-lake-one-eje86qfjix.vercel.app/auth
+```
+
+Production backend API:
+
+```text
+https://backend-rose-beta-52.vercel.app
+```
+
+Production health check:
+
+```text
+https://backend-rose-beta-52.vercel.app/api/health
+```
+
+Production API documentation:
+
+```text
+https://backend-rose-beta-52.vercel.app/api/doc
+```
+
+Vercel project dashboards:
+
+```text
+Frontend: https://vercel.com/yashsachdevas-projects/frontend
+Backend:  https://vercel.com/yashsachdevas-projects/backend
+```
+
+GitHub repository:
+
+```text
+Add repository URL after the GitHub remote is configured.
+```
+
 ## Code of Conduct
 
 Be respectful, practical, and constructive. Keep discussions focused on improving the project and helping people collaborate well.
@@ -157,6 +202,12 @@ Backend API documentation is available at:
 http://localhost:5000/api/doc
 ```
 
+The deployed API documentation is available at:
+
+```text
+https://backend-rose-beta-52.vercel.app/api/doc
+```
+
 If you add or change an endpoint, update the OpenAPI documentation in `backend/openapi`.
 
 ## Docker Changes
@@ -185,6 +236,13 @@ If your change affects deployment, update `README.md` and verify the affected se
 - Backend start command: `node server.js`
 
 Confirm any new environment variables are documented and that no secrets are committed.
+
+Current Vercel production URLs:
+
+```text
+Frontend: https://frontend-lake-one-eje86qfjix.vercel.app
+Backend:  https://backend-rose-beta-52.vercel.app
+```
 
 ## Reporting Bugs
 

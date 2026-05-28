@@ -19,6 +19,7 @@ import {
   MessageCircle,
   Mail as MailIcon
 } from "lucide-react";
+import { apiUrl } from "../../utils/apiBase";
 
 const DonorDirectory = () => {
   const [donors, setDonors] = useState([]);
@@ -84,22 +85,13 @@ const DonorDirectory = () => {
     try {
       const token = localStorage.getItem("token");
       await axios.post(
-        `/api/hopital/donors/${donorId}/contact`,
+        apiUrl(`/api/hospital/donors/${donorId}/contact`),
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       );
     } catch (err) {
       console.error("Log contact error:", err);
     }
-  };
-
-  // Check donor availability
-  const isDonorAvailable = (lastDonationDate) => {
-    if (!lastDonationDate) return true;
-    const lastDonation = new Date(lastDonationDate);
-    const threeMonthsAgo = new Date();
-    threeMonthsAgo.setMonth(threeMonthsAgo.getMonth() - 3);
-    return lastDonation < threeMonthsAgo;
   };
 
   const getAvailabilityStatus = (lastDonationDate) => {

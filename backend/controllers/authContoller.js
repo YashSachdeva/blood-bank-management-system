@@ -41,10 +41,30 @@ export const register = async (req, res) => {
       redirect,
     });
   } catch (error) {
-    console.error("❌ Registration Error:", error);
-    res
-      .status(500)
-      .json({ message: "Registration failed", error: error.message });
+    console.error("Registration Error:", error);
+
+    if (error.name === "ValidationError") {
+      const errors = Object.values(error.errors).map((err) => err.message);
+      return res.status(400).json({
+        success: false,
+        message: errors[0] || "Please check the registration form.",
+        errors,
+      });
+    }
+
+    if (error.code === 11000) {
+      const field = Object.keys(error.keyPattern || {})[0] || "value";
+      return res.status(409).json({
+        success: false,
+        message: `An account with this ${field} already exists.`,
+      });
+    }
+
+    res.status(500).json({
+      success: false,
+      message: "Registration failed. Please try again.",
+      error: process.env.NODE_ENV === "production" ? undefined : error.message,
+    });
   }
 };
 
@@ -166,4 +186,17 @@ export const getProfile = async (req, res) => {
       .status(500)
       .json({ message: "Error fetching profile", error: error.message });
   }
+};
+
+export const forgotPassword = async (req, res) => {
+  const { email } = req.body;
+
+  if (!email) {
+    return res.status(400).json({ message: "Email is required" });
+  }
+
+  return res.status(200).json({
+    success: true,
+    message: "If an account exists, password reset instructions will be sent.",
+  });
 };
