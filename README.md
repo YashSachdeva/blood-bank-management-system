@@ -119,7 +119,7 @@ Install these before running the project locally:
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone [<repository-url>](https://github.com/YashSachdeva/blood-bank-management-system)
 cd blood-bank-management-system-main
 ```
 
